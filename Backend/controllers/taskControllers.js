@@ -1,14 +1,16 @@
 
 const Task = require('../models/Task');
 
-const createTask = async (req, res,next) => {
+const createTask = async (req, res, next) => {
     try {
-        const { title, description, priority } = req.body;
+        const { title, description, status, priority, imageUrl } = req.body;
 
         const task = await Task.create({
             title,
             description,
-            priority
+            status,
+            priority,
+            imageUrl
         });
 
         res.status(201).json({
@@ -17,22 +19,22 @@ const createTask = async (req, res,next) => {
         });
 
     } catch (error) {
-       next(error)
+        next(error);
     }
 };
 
-const getTasks = async (req, res,next) => {
+const getTasks = async (req, res, next) => {
     try {
         const tasks = await Task.find();
 
         res.status(200).json({ data: tasks });
 
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 
-const getTaskById = async (req, res,next) => {
+const getTaskById = async (req, res, next) => {
     try {
         const task = await Task.findById(req.params.id);
 
@@ -45,11 +47,11 @@ const getTaskById = async (req, res,next) => {
         res.status(200).json({ data: task });
 
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 
-const updateTask = async (req, res,next) => {
+const updateTask = async (req, res, next) => {
     try {
         const task = await Task.findByIdAndUpdate(
             req.params.id,
@@ -72,11 +74,11 @@ const updateTask = async (req, res,next) => {
         });
 
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 
-const deleteTask = async (req, res,next) => {
+const deleteTask = async (req, res, next) => {
     try {
         const task = await Task.findByIdAndDelete(req.params.id);
 
@@ -92,7 +94,7 @@ const deleteTask = async (req, res,next) => {
         });
 
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 

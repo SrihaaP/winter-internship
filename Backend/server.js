@@ -2,45 +2,47 @@
 require('dotenv').config();
 
 const express = require('express');
-const helmet = require('helmet');
-const dns = require('dns');
 const connectDB = require('./config/db');
-
-dns.setServers(['8.8.8.8', '1.1.1.1']);
-
-const app = express();
+const helmet = require('helmet');
+const cors = require('cors');
 const errorHandler = require('./middleware/errorMiddleware');
 
-// Middleware
+const app = express();
+
 app.use(helmet());
+
+app.use(cors({
+    origin: 'http://localhost:5173'
+}));
+
 app.use(express.json());
 
-// Task routes
+app.use('/auth', require('./routes/authRoutes'));
 app.use('/tasks', require('./routes/taskRoutes'));
+app.use('/uploads', require('./routes/uploadRoutes'));
 
-// Error handling middleware
-app.use(errorHandler);
-
-// API route
-app.get('/api', (req, res) => {
-    console.log(res.getHeaders());
-    res.send('Get API working successfully!');
+app.get('/', (req, res) => {
+    res.send('Get API working');
 });
 
-// Server configuration
-const PORT = 3000;
+app.get('/api', (req, res) => {
+    console.log(res.getHeaders());
+    res.send('Get API working');
+});
+
+app.use(errorHandler);
 
 const startServer = async () => {
     try {
         await connectDB();
 
-        app.listen(PORT, () => {
-            console.log(`Server running on ${PORT}`);
+        app.listen(3000, () => {
+            console.log('Server running on port 3000');
         });
 
     } catch (error) {
-        console.error('Server startup failed:', error.message);
-        process.exit(1);
+        console.error('Failed to connect to the database:', error);
+        process.exitCode = 1;
     }
 };
 
