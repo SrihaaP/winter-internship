@@ -10,7 +10,8 @@ const createTask = async (req, res, next) => {
             description,
             status,
             priority,
-            imageUrl
+            imageUrl,
+            user: req.user.id
         });
 
         res.status(201).json({
@@ -25,7 +26,7 @@ const createTask = async (req, res, next) => {
 
 const getTasks = async (req, res, next) => {
     try {
-        const tasks = await Task.find();
+        const tasks = await Task.find({ user: req.user.id });
 
         res.status(200).json({ data: tasks });
 
@@ -36,7 +37,10 @@ const getTasks = async (req, res, next) => {
 
 const getTaskById = async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const task = await Task.findOne({
+            _id: req.params.id,
+            user: req.user.id
+        });
 
         if (!task) {
             return res.status(404).json({
@@ -53,13 +57,15 @@ const getTaskById = async (req, res, next) => {
 
 const updateTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndUpdate(
-            req.params.id,
-            req.body,
+        const { title, description, status, priority, imageUrl } = req.body;
+
+        const task = await Task.findOneAndUpdate(
             {
-                new: true,
-                runValidators: true
-            }
+                _id: req.params.id,
+                user: req.user.id
+            },
+            { title, description, status, priority, imageUrl },
+            { new: true, runValidators: true }
         );
 
         if (!task) {
@@ -69,7 +75,7 @@ const updateTask = async (req, res, next) => {
         }
 
         res.status(200).json({
-            msg: "task updated successfully",
+            msg: "Task updated successfully",
             data: task
         });
 
@@ -80,7 +86,10 @@ const updateTask = async (req, res, next) => {
 
 const deleteTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndDelete(req.params.id);
+        const task = await Task.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user.id
+        });
 
         if (!task) {
             return res.status(404).json({
@@ -89,7 +98,7 @@ const deleteTask = async (req, res, next) => {
         }
 
         res.status(200).json({
-            msg: "task deleted successfully",
+            msg: "Task deleted successfully",
             data: task
         });
 

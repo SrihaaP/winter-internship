@@ -1,12 +1,11 @@
-import axios from 'axios'
 
-const tasksApiUrl = (
-  import.meta.env.VITE_TASKS_API_URL || '/tasks'
-).replace(/\/+$/, '')
-const uploadsApiUrl = tasksApiUrl.replace(/\/tasks$/, '/uploads')
+import api from './api'
+
+const tasksApiUrl = '/tasks'
+const uploadsApiUrl = '/uploads'
 
 export const getTasks = async () => {
-  const response = await axios.get(`${tasksApiUrl}/getTask`)
+  const response = await api.get(`${tasksApiUrl}/getTask`)
   return response.data.data
 }
 
@@ -14,7 +13,8 @@ export const uploadImage = async (imageFile) => {
   const formData = new FormData()
   formData.append('image', imageFile)
 
-  const response = await axios.post(uploadsApiUrl, formData)
+  const response = await api.post(uploadsApiUrl, formData)
+
   if (!response.data?.imageUrl) {
     throw new Error('The upload response did not include an image URL.')
   }
@@ -23,19 +23,23 @@ export const uploadImage = async (imageFile) => {
 }
 
 export const createTask = async (taskData) => {
-  const response = await axios.post(`${tasksApiUrl}/create`, taskData)
+  const response = await api.post(`${tasksApiUrl}/create`, taskData)
   return response.data.data
 }
 
 export const updateTask = async (taskId, taskData) => {
-  const response = await axios.put(
+  const response = await api.put(
     `${tasksApiUrl}/updateTask/${taskId}`,
     taskData
   )
+
   return response.data.data
 }
 
 export const deleteTask = async (taskId) => {
-  const response = await axios.delete(`${tasksApiUrl}/deleteTask/${taskId}`)
+  const response = await api.delete(
+    `${tasksApiUrl}/deleteTask/${taskId}`
+  )
+
   return response.data.data
 }

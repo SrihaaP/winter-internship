@@ -1,3 +1,4 @@
+
 import axios from 'axios'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -14,12 +15,10 @@ const Products = () => {
   const [products, setProducts] = useState([])
 
   const getProducts = async () => {
-    
-      const response = await axios.get(
-        'https://fakestoreapi.com/products'
-      )
-      setProducts(response.data)
-    
+    const response = await axios.get(
+      'https://fakestoreapi.com/products'
+    )
+    setProducts(response.data)
   }
 
   useEffect(() => {
@@ -28,10 +27,7 @@ const Products = () => {
 
   return (
     <div>
-      <h1 className="text-6xl pl-96 ml-76 ">Products</h1>
-      
-
-      <div className="grid grid-cols-2 ">
+      <div className="grid grid-cols-2">
 
         {products.map((product) => (
           <Card key={product.id}>

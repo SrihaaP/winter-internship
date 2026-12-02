@@ -23,6 +23,11 @@ const TaskSchema = new mongoose.Schema({
     imageUrl: {
         type: String,
         default: ""
+    },
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
     }
 }, {
     timestamps: true
