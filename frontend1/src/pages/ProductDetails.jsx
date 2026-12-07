@@ -1,8 +1,7 @@
 
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import axios from 'axios'
-import { Card } from '@/components/ui/card'
 
 const ProductDetails = () => {
     const { id } = useParams()
@@ -48,33 +47,47 @@ const ProductDetails = () => {
 
     if (!product) {
         return (
-            <div className="text-center mt-10">
-                <h1 className="text-2xl font-bold">Product Details</h1>
-                <p className="mt-3">
-                    Please select a product from the Products page using View Details.
-                </p>
+            <div className="content-page page-heading">
+                <h1>Product Details</h1>
+                <p>Please select a product from the Products page.</p>
             </div>
         )
     }
 
     return (
-        <div className="p-6">
-            <Card className="flex flex-col gap-6 p-6">
-                <img
-                    src={product.image}
-                    alt={product.title}
-                    className="w-full h-70 object-contain"
-                />
+        <main className="content-page">
+            <section className="page-heading">
+                <h1>Product Details</h1>
+            </section>
 
-                <h1 className="text-4xl font-extrabold">
-                    {product.title}
-                </h1>
+            <div className="product-details-card">
+                <div className="details-image">
+                    <img src={product.image} alt={product.title} />
+                </div>
 
-                <h2>Price: ${product.price}</h2>
+                <div className="details-info">
+                    <h2>{product.title}</h2>
 
-                <p>{product.description}</p>
-            </Card>
-        </div>
+                    <p className="details-price">
+                        ${product.price}
+                    </p>
+
+                    <p>{product.description}</p>
+
+                    <p>
+                        Category: {product.category}
+                    </p>
+
+                    <p>
+                        Rating: {product.rating?.rate} / 5
+                    </p>
+
+                    <Link to="/products" className="product-button">
+                        Back to Products
+                    </Link>
+                </div>
+            </div>
+        </main>
     )
 }
 

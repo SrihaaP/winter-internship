@@ -2,68 +2,60 @@
 import axios from 'axios'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button } from '@base-ui/react'
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle
-} from '@/components/ui/card'
 
 const Products = () => {
+    const [products, setProducts] = useState([])
 
-  const [products, setProducts] = useState([])
+    const getProducts = async () => {
+        try {
+            const response = await axios.get(
+                'https://fakestoreapi.com/products'
+            )
+            setProducts(response.data)
+        } catch (error) {
+            console.error('Error fetching products:', error)
+        }
+    }
 
-  const getProducts = async () => {
-    const response = await axios.get(
-      'https://fakestoreapi.com/products'
+    useEffect(() => {
+        getProducts()
+    }, [])
+
+    return (
+        <main className="content-page">
+            <section className="page-heading">
+                <h1>Our Products</h1>
+                <p>Explore our latest products and collections.</p>
+            </section>
+
+            <div className="products-grid">
+                {products.map((product) => (
+                    <div className="product-card" key={product.id}>
+                        <div className="product-image">
+                            <img
+                                src={product.image}
+                                alt={product.title}
+                            />
+                        </div>
+
+                        <div className="product-info">
+                            <h3>{product.title}</h3>
+                            <p className="product-price">
+                                ${product.price}
+                            </p>
+
+                            <Link
+                                to={`/productDetails/${product.id}`}
+                                className="product-button"
+                            >
+                                View Details
+                            </Link>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </main>
     )
-    setProducts(response.data)
-  }
-
-  useEffect(() => {
-    getProducts()
-  }, [])
-
-  return (
-    <div>
-      <div className="grid grid-cols-2">
-
-        {products.map((product) => (
-          <Card key={product.id}>
-
-            <CardHeader>
-              <CardTitle>
-                <h3 className="text-lg">
-                  {product.title}
-                </h3>
-              </CardTitle>
-            </CardHeader>
-
-            <CardContent>
-
-              <img
-                src={product.image}
-                alt={product.title}
-                className="h-40 w-full object-contain mb-4"
-              />
-
-              <p>Price: ${product.price}</p>
-
-              <Button>
-                <Link to={`/productDetails/${product.id}`}>
-                  View Details
-                </Link>
-              </Button>
-
-            </CardContent>
-
-          </Card>
-        ))}
-
-      </div>
-    </div>
-  )
 }
 
 export default Products

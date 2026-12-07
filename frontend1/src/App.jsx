@@ -1,60 +1,43 @@
 
-import React from 'react'
-import Students from './components/Students'
-import { Button } from '@/components/ui/button'
-import Count from './hooks/Count'
-import Register from './hooks/Register'
-import Users from './hooks/Users'
-import { Route, Routes, Navigate } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom';
 
-import Home from './pages/Home'
-import About from './pages/About'
-import Service from './pages/Service'
-import Contact from './pages/Contact'
-import Navbar from './components/Navbar'
-import Products from './pages/Products'
-import ProductDetails from './pages/ProductDetails'
-import Task from './pages/Task'
+import Navbar from './components/Navbar';
 
-import Login from './components/Login'
-import RegisterPage from './components/Register'
-
-// Protected Route
-const ProtectedRoute = ({ children }) => {
-  const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true'
-
-  return isLoggedIn ? children : <Navigate to="/login" replace />
-}
+import Home from './pages/Home';
+import About from './pages/About';
+import Service from './pages/Service';
+import Contact from './pages/Contact';
+import Products from './pages/Products';
+import ProductDetails from './pages/ProductDetails';
+import Task from './pages/Task';
+import Login from './components/Login';
+import Register from './components/Register';
+import AIChat from './pages/AIChat';
+import Chat from './components/Chat';
 
 const App = () => {
-  return (
-    <>
-      <Navbar />
+    return (
+        <>
+            <Navbar />
 
-      <Routes>
-        <Route path="/" Component={Home} />
-        <Route path="/login" Component={Login} />
-        <Route path="/register" Component={RegisterPage} />
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/task" element={<Task />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/service" element={<Service />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/products" element={<Products />} />
+                <Route path="/ai" element={<AIChat />} />
+                <Route path="/chat" element={<Chat />} />
+                <Route
+                    path="/productDetails/:id"
+                    element={<ProductDetails />}
+                />
+            </Routes>
+        </>
+    );
+};
 
-        <Route path="/about" Component={About} />
-        <Route path="/service" Component={Service} />
-        <Route path="/contact" Component={Contact} />
-        <Route path="/products" Component={Products} />
-
-        <Route
-          path="/task"
-          element={
-            <ProtectedRoute>
-              <Task />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route path="/productDetails" Component={ProductDetails} />
-        <Route path="/productDetails/:id" Component={ProductDetails} />
-      </Routes>
-    </>
-  )
-}
-
-export default App
+export default App;

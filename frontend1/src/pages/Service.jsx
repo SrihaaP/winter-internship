@@ -1,22 +1,25 @@
+
 import Students from '@/components/Students'
-import { Button } from '@/components/ui/button'
 import Users from '@/hooks/Users'
-import React from 'react'
 
 const Service = () => {
-  return (
-    <div>
-        <Button variant="destructive">Delete</Button>
-        <Button variant="outline">outline</Button>
-        <Button variant="secondary">secondary</Button>
-        <Button variant="ghost">ghost</Button>
-        
-        <h1>This is {name}</h1>
-        <Users/>
+    return (
+        <main className="content-page">
+            <section className="page-heading">
+                <h1>Our Services</h1>
+                <p>Explore the services available on our website.</p>
+            </section>
 
-        <Students name="user" age={20}/>
-    </div>
-  )
+            <div className="about-card">
+                <h2>Student Information</h2>
+                <Students name="user" age={20} />
+            </div>
+
+            <div className="about-card">
+                <Users />
+            </div>
+        </main>
+    )
 }
 
 export default Service
