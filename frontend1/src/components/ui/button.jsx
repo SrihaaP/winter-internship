@@ -7,7 +7,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default:
+          "bg-[#2563eb] text-white hover:bg-[#1d4ed8] focus-visible:border-[#93c5fd] focus-visible:ring-[#93c5fd]/50 disabled:bg-[#94a3b8] disabled:text-white",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -54,4 +55,4 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+export { Button}

@@ -17,7 +17,7 @@ const Home = () => {
 
             <div className="flex flex-col items-center gap-3">
                 <Button variant="default">Default</Button>
-                <Button variant="destructive">Delete</Button>
+                <Button>Delete</Button>
                 <Button variant="outline">Outline</Button>
                 <Button variant="secondary">Secondary</Button>
                 <Button variant="ghost">Ghost</Button>

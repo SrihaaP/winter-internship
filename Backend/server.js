@@ -23,6 +23,18 @@ const io = new Server(httpServer, {
 
 initializeChatSocket(io);
 
+io.on('connection', (socket) => {
+    socket.emit('welcome', 'greeting from server to client');
+
+    socket.on('send_message', (message) => {
+        if (typeof message !== 'string' || !message.trim()) return;
+
+        console.log('Demo message received:', message);
+
+        io.emit('receive_message', message.trim());
+    });
+});
+
 const startServer = async () => {
     try {
         await connectDB();

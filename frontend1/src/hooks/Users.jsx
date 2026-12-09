@@ -1,39 +1,43 @@
+
 import { useEffect, useState } from "react"
 import axios from "axios"
-import {Table,TableHeader,TableRow,TableBody,TableCell, TableHead} from '@/components/ui/table'
+import {
+  Table,
+  TableHeader,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+} from "@/components/ui/table"
+
 const Users = () => {
-    const [users,setUsers]=useState([])
-    const getUsers = async () => {
-      const response = await axios.get(
-        'https://jsonplaceholder.typicode.com/users',
-      )
-      setUsers(response.data)
+  const [users, setUsers] = useState([])
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        await axios.post("https://jsonplaceholder.typicode.com/users", {
+          name: "Test",
+          email: "test@gmail.com",
+        })
+
+        const response = await axios.get(
+          "https://jsonplaceholder.typicode.com/users"
+        )
+        setUsers(response.data)
+
+        await axios.delete(
+          "https://jsonplaceholder.typicode.com/users/11"
+        )
+        console.log("user deleted")
+      } catch (error) {
+        console.error("Error handling users:", error)
+      }
     }
 
-    const addUser=async()=>{
-      const response = await axios.post(
-        'https://jsonplaceholder.typicode.com/users',
-        {
-          name:'Test',
-          email:"test@gmail.com"
-        }
-      )
-      console.log(response.data);
-      
-    }
-    const deleteUser=async()=>{
-      const response = await axios.delete(
-        'https://jsonplaceholder.typicode.com/users/11'
-      )
-      console.log("user deleted");
-      
-    }
-    
-    useEffect(()=>{ 
-        addUser()
-        getUsers()
-        deleteUser()
-    },[])
+    fetchUsers()
+  }, [])
+
   return (
     <div>
       <h1>User Names</h1>
@@ -48,25 +52,15 @@ const Users = () => {
 
         <TableBody>
           {users.map((user) => (
-            <TableRow>
+            <TableRow key={user.id}>
               <TableCell>{user.name}</TableCell>
               <TableCell>{user.email}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-
-      {/* <ul>
-          {users.map((user)=>{
-            return (
-              <li>
-                Name-{user.name} <br />
-                Email-{user.email} <hr />
-              </li>
-            ) 
-          })}
-        </ul> */}
     </div>
   )
 }
+
 export default Users

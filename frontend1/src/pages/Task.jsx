@@ -326,7 +326,6 @@ const Task = () => {
                       </Button>
                       <Button
                         type="button"
-                        variant="destructive"
                         onClick={() => handleDelete(task._id)}
                         disabled={deletingId === task._id}
                       >

@@ -90,6 +90,15 @@ body {
     color: white;
 }
 
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.primary-btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
 .secondary-btn {
     background: white;
     color: #2563eb;

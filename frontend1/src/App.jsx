@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
@@ -14,6 +13,8 @@ import Login from './components/Login';
 import Register from './components/Register';
 import AIChat from './pages/AIChat';
 import Chat from './components/Chat';
+import SocketDemo from './SocketDemo';
+import SendMessage from './SendMessage';
 
 const App = () => {
     return (
@@ -31,6 +32,8 @@ const App = () => {
                 <Route path="/products" element={<Products />} />
                 <Route path="/ai" element={<AIChat />} />
                 <Route path="/chat" element={<Chat />} />
+                <Route path="/socket-demo" element={<SocketDemo />} />
+                <Route path="/send-message" element={<SendMessage />} />
                 <Route
                     path="/productDetails/:id"
                     element={<ProductDetails />}

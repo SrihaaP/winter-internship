@@ -139,7 +139,7 @@ const Chat = () => {
                         type="button"
                         onClick={sendMessage}
                         disabled={!connected || !receiverId.trim() || !content.trim()}
-                        className="bg-blue-600 text-white px-5 rounded-lg disabled:opacity-50"
+                        className="bg-[#2563eb] text-white px-5 rounded-lg hover:bg-[#1d4ed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c5fd] focus-visible:ring-offset-2 disabled:bg-[#94a3b8] disabled:text-white disabled:opacity-100"
                     >
                         Send
                     </button>

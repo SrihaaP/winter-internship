@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import axios from 'axios'
 
@@ -9,36 +9,37 @@ const ProductDetails = () => {
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
 
-    const selectedId = id || localStorage.getItem('selectedProductId')
-
-    const getProduct = async () => {
-        try {
-            setLoading(true)
-
-            const response = await axios.get(
-                `https://fakestoreapi.com/products/${selectedId}`
-            )
-
-            setProduct(response.data)
-        } catch (error) {
-            console.error('Error fetching product:', error)
-            setProduct(null)
-        } finally {
-            setLoading(false)
-        }
-    }
-
     useEffect(() => {
+        const selectedId = id || localStorage.getItem('selectedProductId')
+
         if (id) {
             localStorage.setItem('selectedProductId', id)
         }
 
-        if (selectedId) {
-            getProduct()
-        } else {
-            setLoading(false)
-            setProduct(null)
+        const getProduct = async () => {
+            if (!selectedId) {
+                setProduct(null)
+                setLoading(false)
+                return
+            }
+
+            try {
+                setLoading(true)
+
+                const response = await axios.get(
+                    `https://fakestoreapi.com/products/${selectedId}`
+                )
+
+                setProduct(response.data)
+            } catch (error) {
+                console.error('Error fetching product:', error)
+                setProduct(null)
+            } finally {
+                setLoading(false)
+            }
         }
+
+        getProduct()
     }, [id])
 
     if (loading) {
