@@ -1,7 +1,14 @@
-
 const User = require('../models/User')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
+
+const isProduction = process.env.NODE_ENV === 'production'
+
+const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax'
+}
 
 const register = async (req, res) => {
     try {
@@ -63,10 +70,7 @@ const login = async (req, res) => {
             }
         )
 
-        res.cookie("token", token, {
-            httpOnly: true,
-            sameSite: "lax"
-        })
+        res.cookie("token", token, cookieOptions)
 
         res.status(200).json({
             jwtToken: token,
@@ -85,10 +89,7 @@ const login = async (req, res) => {
 }
 
 const logout = (req, res) => {
-    res.clearCookie("token", {
-        httpOnly: true,
-        sameSite: "lax"
-    })
+    res.clearCookie("token", cookieOptions)
 
     res.status(200).json({
         msg: "Logout Successful"

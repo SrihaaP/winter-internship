@@ -1,50 +1,22 @@
-
 require('dotenv').config();
 
-const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 
+const app = require('./app');
 const connectDB = require('./config/db');
-const helmet = require('helmet');
-const cors = require('cors');
-const cookieParser = require('cookie-parser');
-const errorHandler = require('./middleware/errorMiddleware');
 const initializeChatSocket = require('./sockets/chatSocket');
-
-const app = express();
-
-app.use(helmet());
-
-app.use(cors({
-    origin: 'http://localhost:5173',
-    credentials: true
-}));
-
-app.use(express.json());
-app.use(cookieParser());
-
-app.use('/auth', require('./routes/authRoutes'));
-app.use('/tasks', require('./routes/taskRoutes'));
-app.use('/uploads', require('./routes/uploadRoutes'));
-app.use('/ai', require('./routes/aiRoutes'));
-
-app.get('/', (req, res) => {
-    res.send('Get API working');
-});
-
-app.get('/api', (req, res) => {
-    console.log(res.getHeaders());
-    res.send('Get API working');
-});
-
-app.use(errorHandler);
 
 const httpServer = http.createServer(app);
 
+const allowedOrigins = [
+    'http://localhost:5173',
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
 const io = new Server(httpServer, {
     cors: {
-        origin: 'http://localhost:5173',
+        origin: allowedOrigins,
         credentials: true
     }
 });
@@ -55,8 +27,10 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        httpServer.listen(3000, () => {
-            console.log('Server running on port 3000');
+        const PORT = process.env.PORT || 3000;
+
+        httpServer.listen(PORT, '0.0.0.0', () => {
+            console.log(`Server running on port ${PORT}`);
             console.log('Socket.IO server is ready');
         });
 
@@ -66,4 +40,8 @@ const startServer = async () => {
     }
 };
 
-startServer();
+if (require.main === module) {
+    startServer();
+}
+
+module.exports = { app, httpServer, io };
